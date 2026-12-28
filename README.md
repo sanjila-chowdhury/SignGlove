@@ -1,5 +1,3 @@
-# SignGlove
-AI-Powered Wearable Sign Language Recognition System
 # SignGlove — AI-Powered Wearable Sign Language Recognition System
 
 **Every Gesture Deserves To Be Heard.**
@@ -54,14 +52,34 @@ The following algorithms were evaluated for gesture classification:
 - XGBoost
 - LightGBM
 
+## System Architecture
+
+The SignGlove system follows a sensor-based gesture recognition architecture.
+
+```mermaid
+flowchart TD
+    A[Hand Gestures] --> B[Five Flex Sensors]
+    A --> C[GY-291 ADXL345]
+    B --> D[Arduino Nano]
+    C --> D
+    D --> E[Sensor Data Processing]
+    E --> F[Feature Extraction]
+    F --> G[Machine Learning Model]
+    G --> H[Gesture Prediction]
+    H --> I[Bangla Text Output]
+    H --> J[English Text Output]
+```
+
 ## System Workflow
 
-1. Flex sensors collect finger bending measurements.
-2. The ADXL345 accelerometer captures hand movement information.
-3. Sensor readings are collected and processed.
-4. Extracted features are provided to the trained machine learning model.
-5. The model predicts the corresponding predefined gesture.
-6. The recognized gesture can be represented as text in Bangla or English.
+1. The user performs a predefined hand gesture using the wearable glove.
+2. Five flex sensors detect individual finger bending movements.
+3. The ADXL345 accelerometer captures hand acceleration and orientation.
+4. Arduino Nano collects the sensor readings.
+5. Sensor data is processed to extract meaningful features.
+6. The extracted features are provided to the machine learning model.
+7. The model predicts the corresponding gesture.
+8. The recognized gesture is mapped to its corresponding Bangla or English text.
 
 ## Dataset
 
@@ -82,9 +100,20 @@ The features include five flex sensor measurements, three acceleration features,
 - To support communication through Bangla and English text output.
 - To contribute towards accessible and inclusive technology.
 
+## Project Gallery
+
+Project photographs, hardware implementation images, and dashboard screenshots will be added here.
+
+| Project Element | Description |
+|---|---|
+| Wearable Prototype | SignGlove physical implementation |
+| Hardware Setup | Arduino Nano, flex sensors and ADXL345 |
+| Processing Dashboard | Sensor monitoring and gesture interface |
+| System Demonstration | Prototype demonstration |
+
 ## Current Development Status
 
-SignGlove has been developed as a working research prototype with sensor-based data collection and machine learning-based gesture classification.
+SignGlove has been developed as a research prototype incorporating sensor-based data collection and machine learning-based gesture classification.
 
 Further improvements are planned to enhance recognition reliability, expand the gesture vocabulary, and support more diverse users.
 
@@ -96,6 +125,10 @@ Further improvements are planned to enhance recognition reliability, expand the 
 - Explore deep learning models such as LSTM for dynamic gestures.
 - Develop real-time continuous sign language recognition.
 - Improve wearable design and user experience.
+
+## Intellectual Property
+
+SignGlove is an academic research and development project. This repository is maintained as project documentation and portfolio material. The source code, original datasets, and trained model files are maintained separately and are not included in this repository.
 
 ## Project Information
 
@@ -109,4 +142,4 @@ Further improvements are planned to enhance recognition reliability, expand the 
 
 ---
 
-**Every Gesture Deserves To Be Heard.** ❤️
+**Every Gesture Deserves To Be Heard.**
