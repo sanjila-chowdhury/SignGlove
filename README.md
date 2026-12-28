@@ -1,145 +1,126 @@
-# SignGlove — AI-Powered Wearable Sign Language Recognition System
+# SignGlove: AI-Based Wearable Sign Language Recognition with Multilingual Voice Feedback
 
 **Every Gesture Deserves To Be Heard.**
 
 ## Overview
 
-SignGlove is an AI-powered wearable sign language recognition system designed to make communication easier for people who are deaf or have speech difficulties.
+SignGlove is a wearable, sensor-based system that recognizes isolated hand gestures using machine learning. Five flex sensors capture finger bending and a GY-291 (ADXL345) accelerometer captures hand motion and orientation. Recognized gestures are shown in **English and Bangla** and can be spoken aloud.
 
-The system uses a combination of flex sensors and an accelerometer to capture finger movements and hand orientation. Machine learning algorithms analyze the collected sensor data to recognize predefined sign language gestures and convert them into understandable text in Bangla and English.
+It is a proof-of-concept toward a low-cost, portable communication-assistance tool for deaf and hard-of-hearing people and those who do not know sign language.
 
-The main goal of SignGlove is to reduce communication barriers and support more inclusive interaction through an affordable and wearable technology solution.
+## Highlights
 
-## Key Features
+- **10 gesture classes** recognized from 10 sensor-derived features
+- **4,164 samples** from **5 signers** across **101 recording sessions**
+- **99.57% out-of-fold accuracy** with SVM (RBF) under session-grouped cross-validation
+- **Live recognition interface** with sensor readings, gesture history, and Bangla and English output
+- **Voice feedback** through the laptop speaker using the browser Speech Synthesis API
 
-- **Finger Movement Detection:** Five flex sensors capture individual finger bending movements.
-- **Hand Motion Detection:** An ADXL345 accelerometer measures hand movement and orientation.
-- **AI-Based Gesture Recognition:** Machine learning algorithms classify predefined sign language gestures.
-- **Bangla and English Output:** Recognized gestures are intended to be converted into text in both languages.
-- **Wearable Design:** Designed as a glove-based communication assistance system.
-- **Low-Cost Approach:** Uses accessible electronic components for an affordable prototype.
+## Hardware
 
-## Hardware Components
+![SignGlove hardware prototype](images/hardware-prototype.png)
 
 | Component | Purpose |
 |---|---|
-| Arduino Nano | Microcontroller |
-| 5 Flex Sensors | Finger movement detection |
-| GY-291 (ADXL345) | Hand acceleration and orientation |
+| Arduino Nano | Sensor acquisition and feature calculation |
+| 5 resistive flex sensors | Finger bending measurement |
+| GY-291 (ADXL345) | Three-axis acceleration, connected over I2C |
 | Glove | Wearable platform |
-| Connecting Wires | Hardware connections |
+| USB cable | Serial communication with the computer (115200 baud) |
 
-## Software and Technologies
+## Gesture Classes
 
-- Python
-- Machine Learning
-- Arduino IDE
-- Processing
-- NumPy
-- Pandas
-- Scikit-learn
-- XGBoost
-- LightGBM
+![The 10 gesture classes](images/gesture-classes.png)
 
-## Machine Learning Algorithms
+Hello, Yes, No, Thank You, Please, Good, Water, Stop, Help and Food.
 
-The following algorithms were evaluated for gesture classification:
+## Methodology
 
-- Support Vector Machine (SVM)
-- Random Forest
-- Extra Trees
-- K-Nearest Neighbors (KNN)
-- XGBoost
-- LightGBM
-
-## System Architecture
-
-The SignGlove system follows a sensor-based gesture recognition architecture.
+![Project methodology flowchart](images/methodology-flowchart.png)
 
 ```mermaid
-flowchart TD
-    A[Hand Gestures] --> B[Five Flex Sensors]
-    A --> C[GY-291 ADXL345]
-    B --> D[Arduino Nano]
-    C --> D
-    D --> E[Sensor Data Processing]
-    E --> F[Feature Extraction]
-    F --> G[Machine Learning Model]
-    G --> H[Gesture Prediction]
-    H --> I[Bangla Text Output]
-    H --> J[English Text Output]
+flowchart LR
+    A[Flex Sensors and ADXL345] --> B[Arduino Nano]
+    B -->|USB Serial| C[Feature Vector]
+    C --> D[SVM RBF Classifier]
+    D --> E[Bangla and English Text]
+    D --> F[Voice Feedback]
 ```
-
-## System Workflow
-
-1. The user performs a predefined hand gesture using the wearable glove.
-2. Five flex sensors detect individual finger bending movements.
-3. The ADXL345 accelerometer captures hand acceleration and orientation.
-4. Arduino Nano collects the sensor readings.
-5. Sensor data is processed to extract meaningful features.
-6. The extracted features are provided to the machine learning model.
-7. The model predicts the corresponding gesture.
-8. The recognized gesture is mapped to its corresponding Bangla or English text.
 
 ## Dataset
 
-The project dataset contains:
-
-- **Total Samples:** 4,164
-- **Gesture Classes:** 10
-- **Recording Sessions:** 101
-- **Total Features:** 10
-
-The features include five flex sensor measurements, three acceleration features, tilt angle, and acceleration magnitude.
-
-## Project Objectives
-
-- To develop an AI-based wearable sign language recognition system.
-- To recognize predefined hand gestures using sensor data.
-- To explore machine learning techniques for gesture classification.
-- To support communication through Bangla and English text output.
-- To contribute towards accessible and inclusive technology.
-
-## Project Gallery
-
-Project photographs, hardware implementation images, and dashboard screenshots will be added here.
-
-| Project Element | Description |
+| Property | Value |
 |---|---|
-| Wearable Prototype | SignGlove physical implementation |
-| Hardware Setup | Arduino Nano, flex sensors and ADXL345 |
-| Processing Dashboard | Sensor monitoring and gesture interface |
-| System Demonstration | Prototype demonstration |
+| Total samples | 4,164 |
+| Gesture classes | 10 |
+| Participants | 5 |
+| Recording sessions | 101 |
+| Input features | 10 |
 
-## Current Development Status
+**Features:** five flex percentages, three acceleration components (X, Y, Z), acceleration magnitude and tilt angle.
 
-SignGlove has been developed as a research prototype incorporating sensor-based data collection and machine learning-based gesture classification.
+## Evaluation
 
-Further improvements are planned to enhance recognition reliability, expand the gesture vocabulary, and support more diverse users.
+Six classifiers were compared using **Stratified Group 5-Fold Cross-Validation**, grouped by recording session, so that samples from one session never appear in both training and validation data. Scaling for SVM and KNN was fitted on the training folds only.
 
-## Future Improvements
+| Model | Accuracy (%) | Macro-F1 (%) |
+|---|---|---|
+| **SVM (RBF)** | **99.57** | **99.56** |
+| **Extra Trees** | **99.57** | **99.56** |
+| Random Forest | 99.45 | 99.44 |
+| KNN | 99.45 | 99.44 |
+| LightGBM | 98.63 | 98.62 |
+| XGBoost | 98.46 | 98.45 |
 
-- Expand the dataset with multiple participants.
-- Recognize Bangla Sign Language alphabet (A–Z).
-- Improve sensor calibration and accuracy.
-- Explore deep learning models such as LSTM for dynamic gestures.
-- Develop real-time continuous sign language recognition.
-- Improve wearable design and user experience.
+**Selected model: SVM (RBF).** It matched Extra Trees in accuracy with lower fitting and prediction times.
+
+Adding acceleration magnitude as a tenth feature improved accuracy for five of the six models.
+
+**Session-level finding:** Most errors were concentrated in one FOOD recording session, where SVM (RBF) and Extra Trees correctly classified 25 of 41 samples (60.98%), mostly confusing FOOD with WATER.
+
+> **Note:** These results describe performance on held-out recording sessions from the same five signers. They do not show how well the system works for new users.
+
+## Live Demonstration
+
+![Real-time gesture recognition](images/live-testing.png)
+
+## Software and Tools
+
+- Arduino IDE and Arduino C/C++
+- Python
+- NumPy and Pandas
+- Scikit-learn, XGBoost and LightGBM
+- Matplotlib and Seaborn
+
+## Limitations
+
+- Data was collected from only five participants.
+- Only 10 isolated gestures are supported, with no continuous or sentence-level recognition.
+- Sensor placement, calibration and glove fit can affect recognition.
+- Audio comes from the laptop, as the glove has no built-in speaker.
+- Communication is one-way, and real-world testing with users is still needed.
+
+## Future Work
+
+- Collect data from more signers.
+- Add the Bangla Sign Language alphabet and more gestures.
+- Improve sensor calibration.
+- Explore sequence models such as LSTM for dynamic and continuous gestures.
+- Add on-glove audio and a mobile or desktop application.
+- Support two-way communication through speech-to-text and text-to-sign.
 
 ## Intellectual Property
 
-SignGlove is an academic research and development project. This repository is maintained as project documentation and portfolio material. The source code, original datasets, and trained model files are maintained separately and are not included in this repository.
+SignGlove is an academic research and development project. This repository serves as project documentation and portfolio material. The source code, original datasets and trained model files are maintained separately and are not included here.
 
 ## Project Information
 
-**Project Name:** SignGlove
+**Developed by:** Sanjila Shahan Chowdhury
 
-**Category:** Artificial Intelligence | Machine Learning | IoT | Assistive Technology
+**Supervisor:** Dr. Md. Akhtaruzzaman, Associate Professor and Head, Department of Robotics and Mechatronics Engineering
 
-**Developed By:** Sanjila Shahan Chowdhury
+**Co-Supervisor:** Dr. Abdus Sattar, Associate Professor and Associate Head, Department of Computer Science and Engineering
 
-**Project Type:** Academic Research and Development
+**Institution:** Daffodil International University, Dhaka, Bangladesh
 
----
-
-**Every Gesture Deserves To Be Heard.**
+**Project type:** B.Sc. Final Year Design Project, Computer Science and Engineering
